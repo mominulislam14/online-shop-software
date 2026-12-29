@@ -117,6 +117,11 @@ export default function Header({ categories }: { categories: Category[] }) {
                 })}
               </div>
             </div>
+            {visibleUser?.is_staff ? (
+              <Link className="owner-dashboard-link" href="/owner">
+                Owner dashboard
+              </Link>
+            ) : null}
             <Link className="header-action cart-action" href="/cart">
               <span aria-hidden="true" className="action-icon">
                 ♧
@@ -179,6 +184,11 @@ export default function Header({ categories }: { categories: Category[] }) {
           <Link href="/orders" onClick={() => setMenuOpen(false)}>
             My Orders
           </Link>
+          {visibleUser?.is_staff ? (
+            <Link href="/owner" onClick={() => setMenuOpen(false)}>
+              Owner dashboard
+            </Link>
+          ) : null}
           <div className="mobile-category-list">
             <span className="mobile-category-title">Categories</span>
             {parentCategories.map((parent) => {
