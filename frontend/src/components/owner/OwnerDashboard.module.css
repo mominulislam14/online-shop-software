@@ -17,7 +17,8 @@
   gap: 18px;
 }
 .brand { display: flex; align-items: center; gap: 12px; padding: 4px 8px 22px; border-bottom: 1px solid #285347; }
-.brand > span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: #f4ad45; color: #07392d; font-size: 25px; font-weight: 800; }
+.brandMark { display: grid; place-items: center; width: 42px; height: 42px; overflow: hidden; border-radius: 13px; background: #f4ad45; color: #07392d; font-size: 25px; font-weight: 800; }
+.brandMark img { width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
 .brand strong, .brand small, .productName small { display: block; }
 .brand strong { font-size: 18px; }
 .brand small, .navLabel { color: #b3d2c2; }
@@ -70,6 +71,10 @@
 .primary { border: 0; border-radius: 9px; background: #087354; color: white; padding: 11px 16px; font-weight: 700; }
 .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 18px; margin: 16px 0; background: #f2f7f3; border-radius: 12px; }
 .form label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.colorControl { display: flex; min-height: 42px; align-items: center; gap: 10px; }
+.colorControl input { width: 46px; height: 36px; padding: 3px; cursor: pointer; }
+.colorSwatch { width: 30px; height: 30px; border: 1px solid #cbd8cf; border-radius: 8px; box-shadow: inset 0 0 0 1px #ffffff80; }
+.colorValue { color: #40584b; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
 .wide, .actions { grid-column: 1 / -1; }
 .listRow { justify-content: space-between; flex-wrap: wrap; }
 .productName { display: flex; align-items: center; gap: 12px; }

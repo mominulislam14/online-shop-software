@@ -11,7 +11,7 @@ import { getShopSettings, type ShopSettings } from "@/lib/shop-settings";
 const fallbackShop: ShopSettings = {
   name: "Rangpur Fashion", tagline: "Quality products with cash on delivery.", logo: null,
   banner_headline: "Good finds, right to your door.", banner_text: "Discover everyday favorites from Rangpur Fashion.",
-  phone: "", address: "", delivery_charge: "0", announcement: "Cash on delivery all over Bangladesh",
+  phone: "01712-345678", address: "Station Road, Rangpur", delivery_charge: "0", announcement: "Cash on delivery all over Bangladesh",
   primary_color: "#087354", accent_color: "#F4AD45",
   widget_script_url: null,
 };

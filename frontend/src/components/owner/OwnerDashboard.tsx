@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import type { Category, Order, OwnerOverview, Product } from "@/lib/api";
@@ -31,6 +32,32 @@ function Panel({ title, subtitle, children }: { title: string; subtitle?: string
 
 function Status({ value }: { value: string }) {
   return <span className={`${styles.status} ${styles[value] ?? ""}`}>{value}</span>;
+}
+
+function ColorField({ label, name, value }: { label: string; name: string; value: string }) {
+  const [color, setColor] = useState(value || "#000000");
+
+  return (
+    <label>
+      <span>{label}</span>
+      <span className={styles.colorControl}>
+        <input aria-label={label} name={name} type="color" value={color} onChange={(event) => setColor(event.target.value)} />
+        <span aria-hidden="true" className={styles.colorSwatch} style={{ backgroundColor: color }} />
+        <code className={styles.colorValue}>{color.toUpperCase()}</code>
+      </span>
+    </label>
+  );
+}
+
+function OwnerBrandMark({ name, logo }: { name: string; logo: string | null }) {
+  const [failedLogo, setFailedLogo] = useState<string | null>(null);
+  const initial = name.trim().charAt(0).toUpperCase() || "R";
+
+  return (
+    <span aria-hidden="true" className={styles.brandMark}>
+      {logo && failedLogo !== logo ? <Image src={logo} alt="" width={42} height={42} unoptimized onError={() => setFailedLogo(logo)} /> : initial}
+    </span>
+  );
 }
 
 export default function OwnerDashboard({ shop, products, categories, orders, overview, onProductSave, onCategorySave, onOrderStatus, onShopSave }: DashboardProps) {
@@ -84,7 +111,7 @@ export default function OwnerDashboard({ shop, products, categories, orders, ove
 
   return <div className={styles.dashboard}>
     <aside className={`${styles.sidebar} ${menu ? styles.open : ""}`}>
-      <div className={styles.brand}><span>{shop.name.charAt(0)}</span><div><strong>{shop.name}</strong><small>Owner workspace</small></div></div>
+      <div className={styles.brand}><OwnerBrandMark name={shop.name} logo={shop.logo} /><div><strong>{shop.name}</strong><small>Owner workspace</small></div></div>
       <p className={styles.navLabel}>Workspace</p>
       <nav aria-label="Owner navigation">{sections.map((item, index) => (
         <button key={item} className={section === item ? styles.active : ""} onClick={() => navigate(item)} aria-current={section === item ? "page" : undefined}>
@@ -163,8 +190,8 @@ export default function OwnerDashboard({ shop, products, categories, orders, ove
           {([["name", "Shop name"], ["tagline", "Tagline"], ["banner_headline", "Banner headline"], ["banner_text", "Banner text"], ["phone", "Phone"], ["address", "Address"], ["announcement", "Announcement"]] as const).map(([key, label]) => <label key={key}>{label}<input name={key} defaultValue={shop[key]} /></label>)}
           <label>Logo<input name="logo" type="file" accept="image/*" /></label>
           <label>Delivery charge<input name="delivery_charge" type="number" min="0" step="0.01" defaultValue={shop.delivery_charge ?? "0"} /></label>
-          <label>Primary color<input name="primary_color" type="color" defaultValue={shop.primary_color} /></label>
-          <label>Accent color<input name="accent_color" type="color" defaultValue={shop.accent_color} /></label>
+          <ColorField key={`primary-${shop.primary_color}`} label="Primary color" name="primary_color" value={shop.primary_color} />
+          <ColorField key={`accent-${shop.accent_color}`} label="Accent color" name="accent_color" value={shop.accent_color} />
           <label className={styles.wide}>External widget script URL<input name="widget_script_url" type="url" placeholder="Leave empty to keep the widget disabled" defaultValue={shop.widget_script_url ?? ""} /></label>
           <div className={styles.actions}><button disabled={busy} className={styles.primary}>Save settings</button></div>
         </form>
