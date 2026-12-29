@@ -79,6 +79,9 @@
 .listRow { justify-content: space-between; flex-wrap: wrap; }
 .productName { display: flex; align-items: center; gap: 12px; }
 .productName img, .placeholder { width: 48px; height: 48px; object-fit: cover; border-radius: 9px; background: #e6f0e9; display: grid; place-items: center; }
+.productActions { display: inline-flex; align-items: center; gap: 8px; }
+.danger { border: 1px solid #efc8c3; border-radius: 8px; background: #fff7f6; color: #973b32; padding: 7px 10px; }
+.danger:hover { background: #fbe2df; }
 .categoryGroup { padding: 4px 0; }
 .details { display: grid; gap: 8px; }
 .details p { margin: 0; }

@@ -4,6 +4,7 @@ from rest_framework import filters, permissions, viewsets
 from decimal import Decimal
 
 from django.db import transaction
+from django.db.models.deletion import ProtectedError
 from rest_framework import filters, permissions, status, viewsets
 from rest_framework.response import Response
 
@@ -83,6 +84,15 @@ class ProductViewSet(viewsets.ModelViewSet):
         if in_stock in {"1", "true", "yes"}:
             queryset = queryset.filter(stock__gt=0)
         return queryset
+
+    def destroy(self, request, *args, **kwargs):
+        try:
+            return super().destroy(request, *args, **kwargs)
+        except ProtectedError:
+            return Response(
+                {"detail": "This product has order history and cannot be deleted. Disable it instead."},
+                status=status.HTTP_409_CONFLICT,
+            )
 
 
 class OrderViewSet(viewsets.ModelViewSet):

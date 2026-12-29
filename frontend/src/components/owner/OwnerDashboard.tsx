@@ -9,6 +9,7 @@ import styles from "./OwnerDashboard.module.css";
 
 type Section = "Overview" | "Products" | "Categories" | "Orders" | "Shop settings";
 type ProductChange = (data: FormData, id?: number) => Promise<void>;
+type ProductDelete = (id: number) => Promise<void>;
 type DashboardProps = {
   shop: ShopSettings;
   products: Product[];
@@ -16,6 +17,7 @@ type DashboardProps = {
   orders: Order[];
   overview: OwnerOverview;
   onProductSave: ProductChange;
+  onProductDelete: ProductDelete;
   onCategorySave: (data: FormData, id?: number) => Promise<void>;
   onOrderStatus: (id: number, status: string) => Promise<void>;
   onShopSave: (data: FormData) => Promise<void>;
@@ -60,7 +62,7 @@ function OwnerBrandMark({ name, logo }: { name: string; logo: string | null }) {
   );
 }
 
-export default function OwnerDashboard({ shop, products, categories, orders, overview, onProductSave, onCategorySave, onOrderStatus, onShopSave }: DashboardProps) {
+export default function OwnerDashboard({ shop, products, categories, orders, overview, onProductSave, onProductDelete, onCategorySave, onOrderStatus, onShopSave }: DashboardProps) {
   const [section, setSection] = useState<Section>("Overview");
   const [menu, setMenu] = useState(false);
   const [search, setSearch] = useState("");
@@ -96,6 +98,20 @@ export default function OwnerDashboard({ shop, products, categories, orders, ove
       setEditingCategory(null);
     } catch {
       setNotice("Could not save changes. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function removeProduct(product: Product) {
+    if (!window.confirm(`Delete "${product.name}"? This action cannot be undone.`)) return;
+    setBusy(true);
+    setNotice("");
+    try {
+      await onProductDelete(product.id);
+      setNotice("Product deleted.");
+    } catch (deleteError) {
+      setNotice(deleteError instanceof Error ? deleteError.message : "Could not delete this product.");
     } finally {
       setBusy(false);
     }
@@ -160,7 +176,7 @@ export default function OwnerDashboard({ shop, products, categories, orders, ove
             // eslint-disable-next-line @next/next/no-img-element
             <img src={product.image} alt="" />
           ) : <span className={styles.placeholder}>◇</span>}<div><strong>{product.name}</strong><small>{product.category_name}</small></div></div>
-          <span>{money(product.price)}</span><span>{product.stock} in stock</span><span>{product.is_active ? "Active" : "Inactive"}</span><button onClick={() => setEditingProduct(product)}>Edit</button>
+          <span>{money(product.price)}</span><span>{product.stock} in stock</span><span>{product.is_active ? "Active" : "Inactive"}</span><span className={styles.productActions}><button onClick={() => setEditingProduct(product)}>Edit</button><button className={styles.danger} disabled={busy} onClick={() => void removeProduct(product)}>Delete</button></span>
         </div>) : <p className={styles.empty}>No products found.</p>}
       </Panel>}
       {section === "Categories" && <Panel title="Category structure" subtitle="Manage categories and subcategories">

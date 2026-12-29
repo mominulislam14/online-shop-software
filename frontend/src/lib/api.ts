@@ -92,6 +92,14 @@ export async function saveProduct(data: FormData, token: string, id?: number): P
   return response.json();
 }
 
+export async function deleteProduct(id: number, token: string): Promise<void> {
+  const response = await fetch(`${API_BASE_URL}/products/${id}/`, {
+    method: "DELETE",
+    headers: { Authorization: `Token ${token}` },
+  });
+  if (!response.ok) throw new Error(await apiError(response));
+}
+
 export async function saveCategory(data: { name: string; parent: number | null }, token: string, id?: number): Promise<Category> {
   const response = await fetch(`${API_BASE_URL}/categories/${id ? `${id}/` : ""}`, { method: id ? "PATCH" : "POST", headers: { Authorization: `Token ${token}`, "Content-Type": "application/json" }, body: JSON.stringify(data) });
   if (!response.ok) throw new Error(await apiError(response));

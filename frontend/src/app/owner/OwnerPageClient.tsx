@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import OwnerDashboard from "@/components/owner/OwnerDashboard";
 import { useAuth } from "@/context/AuthContext";
-import { getCategories, getMyOrders, getOwnerOverview, getProducts, saveCategory, saveProduct, saveShopSettings, updateOrderStatus, type Category, type Order, type OwnerOverview, type Product } from "@/lib/api";
+import { deleteProduct, getCategories, getMyOrders, getOwnerOverview, getProducts, saveCategory, saveProduct, saveShopSettings, updateOrderStatus, type Category, type Order, type OwnerOverview, type Product } from "@/lib/api";
 import { getShopSettings, type ShopSettings } from "@/lib/shop-settings";
 
 const fallbackShop: ShopSettings = {
@@ -64,6 +64,12 @@ export default function OwnerPageClient() {
     await loadData();
   }
 
+  async function handleProductDelete(id: number) {
+    if (!token) return;
+    await deleteProduct(id, token);
+    await loadData();
+  }
+
   async function handleCategory(data: FormData, id?: number) {
     if (!token) return;
     await saveCategory({ name: String(data.get("name") ?? ""), parent: data.get("parent") ? Number(data.get("parent")) : null }, token, id);
@@ -82,5 +88,5 @@ export default function OwnerPageClient() {
     await loadData();
   }
 
-  return <OwnerDashboard shop={shop} products={products} categories={categories} orders={orders} overview={overview} onProductSave={handleProduct} onCategorySave={handleCategory} onOrderStatus={handleOrderStatus} onShopSave={handleShop} />;
+  return <OwnerDashboard shop={shop} products={products} categories={categories} orders={orders} overview={overview} onProductSave={handleProduct} onProductDelete={handleProductDelete} onCategorySave={handleCategory} onOrderStatus={handleOrderStatus} onShopSave={handleShop} />;
 }
