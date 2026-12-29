@@ -22,13 +22,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" data-scroll-behavior="smooth">
       <body>
         <Providers>
-          <RouteChrome
-            header={<Suspense fallback={<Header categories={[]} />}><HeaderWithCategories /></Suspense>}
-            footer={<Footer />}
-            widget={<StorefrontWidgetSlot />}
-          >
-            {children}
-          </RouteChrome>
+          <Suspense fallback={children}>
+            <RouteChrome
+              header={<Suspense fallback={<Header categories={[]} />}><HeaderWithCategories /></Suspense>}
+              footer={<Footer />}
+              widget={<StorefrontWidgetSlot />}
+            >
+              {children}
+            </RouteChrome>
+          </Suspense>
         </Providers>
       </body>
     </html>
